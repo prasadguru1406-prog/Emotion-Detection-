@@ -20,8 +20,7 @@ while True:
         
         if frame_count % 10 == 0:          # analyzes the emotion every 10 frames to reduce processing load
             try:
-                face_img_rgb = cv2.cvtColor(face_img, cv2.COLOR_BGR2RGB)
-                result = DeepFace.analyze(face_img_rgb, actions=['emotion'], enforce_detection=False)
+                result = DeepFace.analyze(face_img, actions=['emotion'], enforce_detection=False)
                
                 if isinstance(result,list):
                     emotion = result[0]['dominant_emotion']
